@@ -5,10 +5,13 @@ import java.util.Optional;
 
 import mx.edu.unpa.adoptame.model.Mascota;
 import mx.edu.unpa.adoptame.model.MascotaDTO;
+import mx.edu.unpa.adoptame.model.MascotaPublicadaDTO;
 
 public interface MascotaService {
 
 	List<Mascota> obtenerTodos();
+
+	List<MascotaPublicadaDTO> obtenerPublicadasPorDonador(Integer idUsuarioDonador);
 
 	Optional<Mascota> obtenerPorId(Integer id);
 

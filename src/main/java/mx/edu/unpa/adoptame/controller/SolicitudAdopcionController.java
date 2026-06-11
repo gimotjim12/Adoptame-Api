@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import lombok.RequiredArgsConstructor;
+import mx.edu.unpa.adoptame.model.MiSolicitudDTO;
 import mx.edu.unpa.adoptame.model.SolicitudAdopcion;
 import mx.edu.unpa.adoptame.model.SolicitudAdopcionDTO;
 import mx.edu.unpa.adoptame.service.SolicitudAdopcionService;
@@ -29,6 +30,32 @@ public class SolicitudAdopcionController {
 	@GetMapping
 	public ResponseEntity<List<SolicitudAdopcion>> obtenerTodos() {
 		return ResponseEntity.ok(service.obtenerTodos());
+	}
+
+	@GetMapping("/mascota/{idMascota}")
+	public ResponseEntity<List<SolicitudAdopcion>> obtenerPorMascota(
+			@PathVariable("idMascota") Integer idMascota) {
+		return ResponseEntity.ok(service.obtenerPorMascota(idMascota));
+	}
+
+	@GetMapping("/solicitante/{idUsuario}")
+	public ResponseEntity<List<MiSolicitudDTO>> obtenerPorSolicitante(
+			@PathVariable("idUsuario") Integer idUsuario) {
+		return ResponseEntity.ok(service.obtenerPorSolicitante(idUsuario));
+	}
+
+	@PutMapping("/{id}/aprobar")
+	public ResponseEntity<SolicitudAdopcion> aprobar(@PathVariable("id") Integer id) {
+		return service.aprobar(id)
+			.map(ResponseEntity::ok)
+			.orElse(ResponseEntity.notFound().build());
+	}
+
+	@PutMapping("/{id}/rechazar")
+	public ResponseEntity<SolicitudAdopcion> rechazar(@PathVariable("id") Integer id) {
+		return service.rechazar(id)
+			.map(ResponseEntity::ok)
+			.orElse(ResponseEntity.notFound().build());
 	}
 
 	@GetMapping("/{id}")

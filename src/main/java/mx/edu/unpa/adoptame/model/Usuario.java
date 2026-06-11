@@ -48,6 +48,9 @@ public class Usuario {
 	@Column(name = "telefono", length = 20)
 	private String telefono;
 
+	@Column(name = "fotoPerfil", length = 255)
+	private String fotoPerfil;
+
 	@JdbcTypeCode(SqlTypes.TINYINT)
 	@Column(name = "activo")
 	private Boolean activo = true;

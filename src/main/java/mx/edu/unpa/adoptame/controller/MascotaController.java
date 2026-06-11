@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import lombok.RequiredArgsConstructor;
 import mx.edu.unpa.adoptame.model.Mascota;
 import mx.edu.unpa.adoptame.model.MascotaDTO;
+import mx.edu.unpa.adoptame.model.MascotaPublicadaDTO;
 import mx.edu.unpa.adoptame.service.MascotaService;
 
 @RestController
@@ -29,6 +30,12 @@ public class MascotaController {
 	@GetMapping
 	public ResponseEntity<List<Mascota>> obtenerTodos() {
 		return ResponseEntity.ok(service.obtenerTodos());
+	}
+
+	@GetMapping("/donador/{idUsuarioDonador}")
+	public ResponseEntity<List<MascotaPublicadaDTO>> obtenerPublicadasPorDonador(
+			@PathVariable("idUsuarioDonador") Integer idUsuarioDonador) {
+		return ResponseEntity.ok(service.obtenerPublicadasPorDonador(idUsuarioDonador));
 	}
 
 	@GetMapping("/{id}")

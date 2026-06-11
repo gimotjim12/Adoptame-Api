@@ -67,6 +67,9 @@ public class UsuarioServiceImpl implements UsuarioService {
 					existente.setPassword(datos.getPassword());
 				}
 				existente.setTelefono(datos.getTelefono());
+				if (datos.getFotoPerfil() != null) {
+					existente.setFotoPerfil(datos.getFotoPerfil());
+				}
 				if (datos.getActivo() != null) {
 					existente.setActivo(datos.getActivo());
 				}
